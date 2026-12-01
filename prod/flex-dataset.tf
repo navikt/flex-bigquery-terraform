@@ -35,6 +35,13 @@ resource "google_bigquery_dataset" "flex_dataset" {
       table_id   = "sykepengesoknad_hovedsporsmal_pivot_view"
     }
   }
+  access {
+    view {
+      dataset_id = "flex_dataset"
+      project_id = var.gcp_project["project"]
+      table_id   = "sykepengesoknad_arkivering_oppgave_gosys_sykepengesoknad_view"
+    }
+  }
   timeouts {}
 }
 
@@ -217,5 +224,15 @@ resource "google_bigquery_table_iam_binding" "sykepengesoknad_hag_soknadsperiode
   members = [
     "group:helsearbeidsgiver@nav.no",
     "serviceAccount:hag-soda-st-helsearbei-twmijky@nais-prod-020f.iam.gserviceaccount.com"
+  ]
+}
+
+resource "google_bigquery_table_iam_binding" "sykepengesoknad_arkivering_oppgave_gosys_sykepengesoknad_view_iam_binding" {
+  project    = var.gcp_project.project
+  dataset_id = google_bigquery_dataset.flex_dataset.dataset_id
+  table_id   = module.sykepengesoknad_arkivering_oppgave_gosys_sykepengesoknad_view.bigquery_view_id
+  role       = "roles/bigquery.dataViewer"
+  members = [
+    "group:all-users@nav.no",
   ]
 }
