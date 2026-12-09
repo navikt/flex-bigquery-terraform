@@ -63,13 +63,13 @@ module "spinnsyn_vedtak_datastream_avstemming" {
 SELECT id FROM EXTERNAL_QUERY("${var.gcp_project["project"]}.${var.gcp_project["region"]}.spinnsyn-backend",
   '''
   SELECT id FROM vedtak_v2
-  WHERE opprettet < date_trunc('hour', current_timestamp) - INTERVAL '2 hours'
+  WHERE opprettet < date_trunc('hour', current_timestamp) - INTERVAL '7 hours'
     AND opprettet > date_trunc('day', current_timestamp) - INTERVAL '2 days'
   ''')
 WHERE id NOT IN (
 SELECT id
 FROM `${var.gcp_project["project"]}.spinnsyn_datastream.public_vedtak_v2`
-  WHERE opprettet < timestamp_add(timestamp_trunc(current_timestamp, HOUR), INTERVAL -2 HOUR)
+  WHERE opprettet < timestamp_add(timestamp_trunc(current_timestamp, HOUR), INTERVAL -7 HOUR)
     AND opprettet >= timestamp_add(timestamp_trunc(current_timestamp, DAY), INTERVAL -2 DAY)
 )
 EOF
@@ -93,13 +93,13 @@ module "sykepengesoknad_sykepengesoknad_avstemming" {
 SELECT id FROM EXTERNAL_QUERY("${var.gcp_project["project"]}.${var.gcp_project["region"]}.sykepengesoknad-backend",
   '''
   SELECT id FROM sykepengesoknad
-  WHERE opprettet < date_trunc('hour', current_timestamp) - INTERVAL '2 hours'
+  WHERE opprettet < date_trunc('hour', current_timestamp) - INTERVAL '7 hours'
     AND opprettet > date_trunc('day', current_timestamp) - INTERVAL '2 days'
   ''')
 WHERE id NOT IN (
 SELECT id
 FROM `${var.gcp_project["project"]}.sykepengesoknad_datastream.public_sykepengesoknad`
-  WHERE opprettet < timestamp_add(timestamp_trunc(current_timestamp, HOUR), INTERVAL -2 HOUR)
+  WHERE opprettet < timestamp_add(timestamp_trunc(current_timestamp, HOUR), INTERVAL -7 HOUR)
     AND opprettet >= timestamp_add(timestamp_trunc(current_timestamp, DAY), INTERVAL -2 DAY)
 )
 EOF
@@ -123,13 +123,13 @@ module "flex_sykmeldinger_backend_avstemming" {
   SELECT id FROM EXTERNAL_QUERY("${var.gcp_project["project"]}.${var.gcp_project["region"]}.flex-sykmeldinger-backend",
     '''
     SELECT id FROM sykmelding
-    WHERE opprettet < date_trunc('hour', current_timestamp) - INTERVAL '2 hours'
+    WHERE opprettet < date_trunc('hour', current_timestamp) - INTERVAL '7 hours'
     AND opprettet > date_trunc('day', current_timestamp) - INTERVAL '2 days'
     ''')
   WHERE id NOT IN (
   SELECT id
   FROM `${var.gcp_project["project"]}.flex_sykmeldinger_backend_datastream.public_sykmelding`
-    WHERE opprettet < timestamp_add(timestamp_trunc(current_timestamp, HOUR), INTERVAL -2 HOUR)
+    WHERE opprettet < timestamp_add(timestamp_trunc(current_timestamp, HOUR), INTERVAL -7 HOUR)
       AND opprettet >= timestamp_add(timestamp_trunc(current_timestamp, DAY), INTERVAL -2 DAY)
   )
 EOF
@@ -385,13 +385,13 @@ module "arkivering_oppgave_oppgavestyring_avstemming" {
 SELECT id FROM EXTERNAL_QUERY("${var.gcp_project["project"]}.${var.gcp_project["region"]}.sykepengesoknad-arkivering-oppgave",
   '''
   SELECT id FROM oppgavestyring
-  WHERE opprettet < date_trunc('hour', current_timestamp) - INTERVAL '2 hours'
+  WHERE opprettet < date_trunc('hour', current_timestamp) - INTERVAL '7 hours'
     AND opprettet > date_trunc('day', current_timestamp) - INTERVAL '2 days'
   ''')
 WHERE id NOT IN (
 SELECT id
 FROM `${var.gcp_project["project"]}.arkivering_oppgave_datastream.public_oppgavestyring`
-  WHERE opprettet < timestamp_add(timestamp_trunc(current_timestamp, HOUR), INTERVAL -2 HOUR)
+  WHERE opprettet < timestamp_add(timestamp_trunc(current_timestamp, HOUR), INTERVAL -7 HOUR)
     AND opprettet >= timestamp_add(timestamp_trunc(current_timestamp, DAY), INTERVAL -2 DAY)
 )
 EOF
@@ -415,13 +415,13 @@ module "flexjar_feedback_avstemming" {
 SELECT id FROM EXTERNAL_QUERY("${var.gcp_project["project"]}.${var.gcp_project["region"]}.flexjar-backend",
   '''
   SELECT id FROM feedback
-  WHERE opprettet < date_trunc('hour', current_timestamp) - INTERVAL '2 hours'
+  WHERE opprettet < date_trunc('hour', current_timestamp) - INTERVAL '7 hours'
     AND opprettet > date_trunc('day', current_timestamp) - INTERVAL '2 days'
   ''')
 WHERE id NOT IN (
 SELECT id
 FROM `${var.gcp_project["project"]}.flexjar_datastream.public_feedback`
-  WHERE opprettet < timestamp_add(timestamp_trunc(current_timestamp, HOUR), INTERVAL -2 HOUR)
+  WHERE opprettet < timestamp_add(timestamp_trunc(current_timestamp, HOUR), INTERVAL -7 HOUR)
     AND opprettet >= timestamp_add(timestamp_trunc(current_timestamp, DAY), INTERVAL -2 DAY)
 )
 EOF
@@ -465,13 +465,13 @@ module "flex_inntektsmelding_status_datastream_avstemming" {
 SELECT id FROM EXTERNAL_QUERY("${var.gcp_project["project"]}.${var.gcp_project["region"]}.flex-inntektsmelding-status",
   '''
   SELECT id FROM vedtaksperiode_behandling_status_v2
-  WHERE opprettet_database < date_trunc('hour', current_timestamp) - INTERVAL '2 hours'
+  WHERE opprettet_database < date_trunc('hour', current_timestamp) - INTERVAL '7 hours'
     AND opprettet_database > date_trunc('day', current_timestamp) - INTERVAL '2 days'
   ''')
 WHERE id NOT IN (
 SELECT id
 FROM `${var.gcp_project["project"]}.inntektsmelding_status_datastream.public_vedtaksperiode_behandling_status_v2`
-  WHERE opprettet_database < timestamp_add(timestamp_trunc(current_timestamp, HOUR), INTERVAL -2 HOUR)
+  WHERE opprettet_database < timestamp_add(timestamp_trunc(current_timestamp, HOUR), INTERVAL -7 HOUR)
     AND opprettet_database >= timestamp_add(timestamp_trunc(current_timestamp, DAY), INTERVAL -2 DAY)
 )
 EOF
