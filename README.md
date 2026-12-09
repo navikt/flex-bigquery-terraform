@@ -81,6 +81,15 @@ For å slette en opprettet ressurs er det normalt nok å fjerne ressursen fra de
 
 Modulen kan også brukes til å legge til ytterligere tilganger og filtering av hvilke tabeller som skal streams. Se gjerne [datastreams.tf](./prod/datastreams.tf) for eksempler.
 
+### Staleness
+
+Alle datastreams i `dev` og `prod` setter `bigquery_table_freshness = "21600s"`. BigQuery-tabellene som Datastream oppretter har derfor `max_staleness` på 6 timer. En spørring mot en streamet tabell kan returnere data som er opptil 6 timer gamle. Spørringer med `EXTERNAL_QUERY` leser direkte fra Cloud SQL og har ingen staleness.
+
+Staleness begrenser tidsvinduene i viewene i `soda_dataset`:
+
+- En grense som sammenligner Cloud SQL med BigQuery må være minst 7 timer: 6 timer staleness pluss 1 time margin.
+- Et vindu på N timer mot en streamet tabell ser bare endringer frem til for 6 timer siden. Når et vindu legges til eller endres, må N minus 6 timer fortsatt være nok til å oppdage feilen.
+
 ## Kommandoer
 
 Eksemplene bruker ressurser relatert til `spinnsyn-datastream` som eksempel.
