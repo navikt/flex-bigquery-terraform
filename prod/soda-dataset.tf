@@ -36,7 +36,7 @@ module "sendt_sykepengesoknad_arkivering_oppgave_avstemming" {
 SELECT sykepengesoknad_uuid
 FROM `${var.gcp_project["project"]}.${google_bigquery_dataset.flex_dataset.dataset_id}.sykepengesoknad_sykepengesoknad_view`
 WHERE status = 'SENDT'
-  AND sendt < timestamp_sub(current_timestamp, INTERVAL 2 HOUR)
+  AND sendt < timestamp_sub(current_timestamp, INTERVAL 7 HOUR)
   AND sendt >= timestamp_add(timestamp_trunc(current_timestamp(), DAY), INTERVAL -7 DAY)
   AND sykepengesoknad_uuid NOT IN (
     SELECT sykepengesoknad_id FROM `${var.gcp_project["project"]}.${google_bigquery_dataset.flex_dataset.dataset_id}.sykepengesoknad_arkivering_oppgave_innsending_view`
