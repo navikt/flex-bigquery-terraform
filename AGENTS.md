@@ -57,6 +57,21 @@ To run Terraform locally, authenticate first with `nais login` or
 GitHub Actions authenticates with Workload Identity Federation. See
 `dokumentasjon/iam-runbook.md` for the IAM setup.
 
+## Datastream staleness
+
+All streams in `dev/` and `prod/` set `bigquery_table_freshness = "21600s"`.
+Thus the streamed BigQuery tables have `max_staleness` of 6 hours. A query on
+a streamed table can return data that is up to 6 hours old. Queries with
+`EXTERNAL_QUERY` read Cloud SQL directly and have no staleness.
+
+The staleness limits the time windows in the views in `soda_dataset`:
+
+- A cutoff that compares Cloud SQL with BigQuery must be at least 7 hours.
+  This is 6 hours staleness plus 1 hour margin.
+- A window of N hours on a streamed table sees only the changes until 6 hours
+  ago. When you add or change a window, make sure that N minus 6 hours still
+  detects the error.
+
 ## Rules
 
 - Do not create or switch branches or worktrees, or create commits, unless the
