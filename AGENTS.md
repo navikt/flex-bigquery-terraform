@@ -59,6 +59,8 @@ GitHub Actions authenticates with Workload Identity Federation. See
 
 ## Rules
 
+- Do not create or switch branches or worktrees, or create commits, unless the
+  user explicitly requests it.
 - Do not run `terraform apply` locally unless the user asks for it. CI applies
   all changes.
 - When you add a resource to `prod/`, check if `dev/` needs the same resource.
