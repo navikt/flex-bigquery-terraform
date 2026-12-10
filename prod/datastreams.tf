@@ -4,6 +4,7 @@ locals {
     private_connection_id          = google_datastream_private_connection.flex_datastream_private_connection.id
     bigquery_connection_profile_id = google_datastream_connection_profile.datastream_bigquery_connection_profile.id
   }
+  bigquery_table_freshness = "21600s"
 }
 
 module "spinnsyn_datastream" {
@@ -14,6 +15,7 @@ module "spinnsyn_datastream" {
   cloud_sql_instance_db_name        = "spinnsyn-db"
   cloud_sql_instance_db_credentials = local.spinnsyn_datastream_credentials
   datastream_vpc_resources          = local.datastream_vpc_resources
+  bigquery_table_freshness          = local.bigquery_table_freshness
 
   authorized_views = [
     {
@@ -34,6 +36,7 @@ module "arkivering_oppgave_datastream" {
   cloud_sql_instance_db_name        = "sykepengesoknad-arkivering-oppgave-db"
   cloud_sql_instance_db_credentials = local.arkivering_oppgave_datastream_credentials
   datastream_vpc_resources          = local.datastream_vpc_resources
+  bigquery_table_freshness          = local.bigquery_table_freshness
 
   authorized_views = [
     {
@@ -89,6 +92,7 @@ module "flexjar_datastream" {
   cloud_sql_instance_db_name        = "flexjar-backend-db"
   cloud_sql_instance_db_credentials = local.flexjar_datastream_credentials
   datastream_vpc_resources          = local.datastream_vpc_resources
+  bigquery_table_freshness          = local.bigquery_table_freshness
 
   authorized_views = [
     {
@@ -123,6 +127,7 @@ module "inntektsmelding_status_datastream" {
   cloud_sql_instance_db_name        = "flex-inntektsmelding-status-db"
   cloud_sql_instance_db_credentials = local.inntektsmelding_status_datastream_credentials
   datastream_vpc_resources          = local.datastream_vpc_resources
+  bigquery_table_freshness          = local.bigquery_table_freshness
 
   authorized_views = [
     {
@@ -157,6 +162,7 @@ module "sykepengesoknad_datastream" {
   cloud_sql_instance_db_name        = "sykepengesoknad"
   cloud_sql_instance_db_credentials = local.sykepengesoknad_datastream_credentials
   datastream_vpc_resources          = local.datastream_vpc_resources
+  bigquery_table_freshness          = local.bigquery_table_freshness
 
   authorized_views = [
     {
@@ -226,6 +232,7 @@ module "spinnsyn_arkivering_datastream" {
   cloud_sql_instance_db_name        = "spinnsyn-arkivering-db"
   cloud_sql_instance_db_credentials = local.spinnsyn_arkivering_datastream_credentials
   datastream_vpc_resources          = local.datastream_vpc_resources
+  bigquery_table_freshness          = local.bigquery_table_freshness
 }
 
 module "flex_sykmeldinger_backend_datastream" {
@@ -236,6 +243,7 @@ module "flex_sykmeldinger_backend_datastream" {
   cloud_sql_instance_db_name        = "flex-sykmeldinger-backend-db"
   cloud_sql_instance_db_credentials = local.flex_sykmeldinger_datastream_backend_credentials
   datastream_vpc_resources          = local.datastream_vpc_resources
+  bigquery_table_freshness          = local.bigquery_table_freshness
 
   authorized_views = [
     {
