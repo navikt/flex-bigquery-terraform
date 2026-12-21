@@ -704,6 +704,7 @@ sykepengesoknad AS (
   SELECT *
   FROM `flex-prod-af40.flex_dataset.sykepengesoknad_sykepengesoknad_view`
   WHERE DATE(opprettet) >= DATE_SUB(CURRENT_DATE(), INTERVAL 3 MONTH)
+    AND opprettet < TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 HOUR)
 ),
 fremtidig_sykepengesoknad AS (
   SELECT
