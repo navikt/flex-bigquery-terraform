@@ -779,3 +779,67 @@ SELECT id, siste_spleisstatus_tidspunkt FROM `${var.gcp_project["project"]}.innt
   WHERE siste_spleisstatus_tidspunkt > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 24 HOUR)
 EOF
 }
+
+module "sykepengesoknad_outbox_gamle_sendte_ikke_slettet" {
+  source              = "../modules/google-bigquery-view"
+  deletion_protection = false
+
+  dataset_id = google_bigquery_dataset.soda_dataset.dataset_id
+  view_id    = "sykepengesoknad_outbox_gamle_sendte_ikke_slettet"
+  view_schema = jsonencode(
+    [
+      {
+        name = "id"
+        type = "INTEGER"
+      },
+      {
+        name = "type"
+        type = "STRING"
+      },
+      {
+        name = "opprettet_timestamp"
+        type = "TIMESTAMP"
+      },
+      {
+        name = "sendt_timestamp"
+        type = "TIMESTAMP"
+      }
+    ]
+  )
+  view_query = <<EOF
+SELECT id, type, opprettet_timestamp, sendt_timestamp FROM `${var.gcp_project["project"]}.sykepengesoknad_datastream.public_outbox`
+  WHERE sendt_timestamp < TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 33 DAY)
+EOF
+}
+
+module "flex_sykmeldinger_backend_outbox_gamle_sendte_ikke_slettet" {
+  source              = "../modules/google-bigquery-view"
+  deletion_protection = false
+
+  dataset_id = google_bigquery_dataset.soda_dataset.dataset_id
+  view_id    = "flex_sykmeldinger_backend_outbox_gamle_sendte_ikke_slettet"
+  view_schema = jsonencode(
+    [
+      {
+        name = "id"
+        type = "INTEGER"
+      },
+      {
+        name = "type"
+        type = "STRING"
+      },
+      {
+        name = "opprettet_timestamp"
+        type = "TIMESTAMP"
+      },
+      {
+        name = "sendt_timestamp"
+        type = "TIMESTAMP"
+      }
+    ]
+  )
+  view_query = <<EOF
+SELECT id, type, opprettet_timestamp, sendt_timestamp FROM `${var.gcp_project["project"]}.flex_sykmeldinger_backend_datastream.public_outbox`
+  WHERE sendt_timestamp < TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 33 DAY)
+EOF
+}
